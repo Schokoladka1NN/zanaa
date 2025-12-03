@@ -1,0 +1,270 @@
+/* Globale Einstellungen für das Formular-Layout (Unverändert) */
+:host {
+    display: block;
+    padding: 30px;
+    background-color: #f4f7f6; /* Sehr heller Hintergrund */
+    font-family: 'Arial', sans-serif;
+    color: #333;
+}
+
+/* ========================================================================= */
+/* --- 1. Titel und Hauptstruktur (Unverändert) --- */
+/* ========================================================================= */
+h2 {
+    color: #004d99;
+    border-bottom: 3px solid #007bff;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+    font-size: 2em;
+    font-weight: 300;
+}
+
+h3 {
+    color: #007bff;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    padding-left: 10px;
+    border-left: 4px solid #007bff;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 30px 0;
+}
+
+/* ========================================================================= */
+/* --- 2. Info-Box (Meta-Daten des Bogens) (Unverändert) --- */
+/* ========================================================================= */
+.info-box {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 15px 20px;
+    align-items: center;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.info-box label {
+    font-weight: 600;
+    color: #555;
+    text-align: right;
+}
+
+.info-box input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 90%;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.info-box input:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+}
+
+/* ========================================================================= */
+/* --- 3. Fragen und Antworten (KORRIGIERTER ABSCHNITT) --- */
+/* ========================================================================= */
+.question-box {
+    background-color: #ffffff;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.question {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.definition {
+    display: block;
+    color: #7f8c8d;
+    font-style: italic;
+    margin-bottom: 15px;
+    font-size: 0.9em;
+}
+
+/* Radio Button Optionen: Grid für gleichmäßige Aufteilung */
+.options {
+    display: grid; 
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+/* Die gesamte klickbare Box (das Label) */
+.option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    font-size: 0.9em;
+    color: #444;
+    padding: 10px 5px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    transition: background-color 0.2s, border-color 0.2s;
+    height: 60px;
+    position: relative; 
+}
+
+/* Hover-Effekt für die gesamte Option */
+.option:hover {
+    background-color: #f0f7ff;
+    border-color: #007bff;
+    color: #007bff;
+}
+
+/* ------------------------------------------------------------------------- */
+/* --- Radio Button Styling (KORREKTUR für Klickbarkeit) --- */
+/* ------------------------------------------------------------------------- */
+
+/* 1. Verstecken des NATIVEN Input-Elements, ABER LASSEN SIE ES DEN BEREICH AUSFÜLLEN */
+.option input[type="radio"] {
+    position: absolute;
+    opacity: 0; 
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    z-index: 10; /* Stellen Sie sicher, dass es über dem Label-Text liegt */
+}
+
+/* 2. Erstellen des visuellen Punktes (jetzt ein Pseudo-Element ::after des Labels) */
+.option::after {
+    content: '';
+    display: block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #aaa;
+    border-radius: 50%;
+    margin-top: 5px; 
+    transition: all 0.2s;
+    flex-shrink: 0; 
+}
+
+/* 3. Stil, wenn die Option ausgewählt ist (mit :has() Selektor) */
+.option:has(input[type="radio"]:checked) {
+    /* Hintergrund und Rahmen des gesamten Labels beim Auswählen */
+    background-color: #e6f0ff; 
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+    color: #007bff; /* Textfarbe ändern */
+}
+
+/* 4. Stil des Punktes, wenn ausgewählt (mit :has() Selektor) */
+.option:has(input[type="radio"]:checked)::after {
+    background-color: #007bff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px #cce0ff;
+}
+
+/* ========================================================================= */
+/* --- 4. Kommentar und Aktionen (Unverändert) --- */
+/* ========================================================================= */
+label {
+    display: block;
+    font-weight: 600;
+    color: #555;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 1em;
+    resize: vertical;
+    transition: border-color 0.3s;
+}
+
+textarea:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.actions button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.actions button {
+    background-color: #bbb;
+    color: #333;
+}
+
+.actions button:hover {
+    background-color: #999;
+}
+
+.actions button.primary {
+    background-color: #28a745;
+    color: white;
+}
+
+.actions button.primary:hover {
+    background-color: #1e7e34;
+}
+
+.actions button:active {
+    transform: scale(0.98);
+}
+
+.info-box {
+  background: #f7f7f7;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.info-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 4px 0;
+}
+
+.info-row strong {
+  width: 180px;
+  font-weight: 600;
+}
+
+.info-row span {
+  color: #333;
+}
+

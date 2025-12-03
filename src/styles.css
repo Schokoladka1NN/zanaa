@@ -1,0 +1,17 @@
+/* ========================================================================= */
+/* --- 1. Allgemeine und Layout-Einstellungen --- */
+/* ========================================================================= */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5; 
+    color: #333;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+
+    /* --- HÖHEN- UND LAYOUT-KONFIGURATION (STICKY FOOTER) START --- */
+    display: flex;
+    flex-direction: column; /* Stapelt Kinder vertikal */
+    min-height: 100vh;      /* Stellt sicher, dass der Body mindestens die volle Viewport-Höhe einnimmt */
+    /* --- HÖHEN- UND LAYOUT-KONFIGURATION ENDE --- */
+}

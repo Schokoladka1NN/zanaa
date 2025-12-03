@@ -1,0 +1,72 @@
+<app-header></app-header>
+
+<div class="container">
+  <main class="list-container">
+
+    @for (item of assigned; track item.id) {
+      <div class="list-item">
+        <div>
+          <strong>Azubi: {{ item.azubiId }}</strong>
+          <div>Status: {{ item.status }}</div>
+          <div>Zeitraum: {{ item.zeitraum }}</div>
+        </div>
+        <div>
+          <button (click)="openDetail(item)">Bewerten</button>
+        </div>
+      </div>
+    }
+
+    @if (assigned.length === 0) {
+      <p class="empty-text">
+        Es sind keine Beurteilungen vorhanden.
+      </p>
+    }
+  </main>
+
+  @if (selected) {
+    <div class="popup-overlay">
+      <div class="popup">
+        <h3>Bewertung: {{ selected.azubiId }}</h3>
+
+        <h4>Antworten</h4>
+
+        <table class="bewertung-table">
+          <tr>
+            <th>Frage</th>
+            <th>Azubi</th>
+            <th>Abteilung</th>
+          </tr>
+
+          @for (item of getBewertungenArray(); track item.key) {
+            <tr>
+              <td>{{ item.key }}</td>
+              <td>{{ item.value[0] ?? '-' }}</td>
+              <td>
+                <select [(ngModel)]="leaderAnswers[item.key][1]">
+                  <option [ngValue]="null">-- Wähle --</option>
+                  @for (opt of answerOptions; track opt) {
+                    <option [value]="opt">{{ opt }}</option>
+                  }
+                </select>
+              </td>
+            </tr>
+          }
+        </table>
+
+        <label>Kommentar (Leiter)</label>
+        <textarea rows="4" [(ngModel)]="leaderKommentar"></textarea>
+
+        <button
+          class="btn"
+          [disabled]="!allQuestionsAnswered()"
+          (click)="saveLeader()"
+        >
+          Speichern
+        </button>
+        <button class="close-btn" (click)="closeDetail()">Schließen</button>
+      </div>
+    </div>
+  }
+</div>
+
+<app-footer></app-footer>

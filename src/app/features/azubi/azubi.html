@@ -1,0 +1,89 @@
+<div class="container">
+  <app-header></app-header>
+
+  <div class="aumovio-grid aumovio-feedback-grid">
+    <h1 class="feedback-title">Feedbackbögen</h1>
+
+    <main class="list-container">
+
+      <!-- RELEASED -->
+      <h2 *ngIf="releasedList.length > 0">Offene Bögen </h2>
+      <div *ngFor="let b of releasedList; trackBy: trackById" class="list-item">
+        <div>
+          <strong>Azubi-ID: {{ b.azubiId }}</strong>
+          <div>Bereich: {{ b.bereich }}</div>
+        </div>
+        <button (click)="openDetail(b)">Ansehen</button>
+      </div>
+
+      <!-- LEADER DONE -->
+      <h2 *ngIf="leaderDoneList.length > 0">Vom Abteilungsleiter abgeschlossen</h2>
+      <div *ngFor="let b of leaderDoneList; trackBy: trackById" class="list-item">
+        <div>
+          <strong>Azubi-ID: {{ b.azubiId }}</strong>
+          <div>Bereich: {{ b.bereich }}</div>
+        </div>
+        <button (click)="openDetail(b)">Ansehen</button>
+      </div>
+
+      <!-- CONFIRMED -->
+      <h2 *ngIf="confirmedList.length > 0">Bestätigte Bögen </h2>
+      <div *ngFor="let b of confirmedList; trackBy: trackById" class="list-item">
+        <div>
+          <strong>Azubi-ID: {{ b.azubiId }}</strong>
+          <div>Bereich: {{ b.bereich }}</div>
+        </div>
+        <button (click)="openDetail(b)">Ansehen</button>
+      </div>
+
+      <!-- Keine vorhanden -->
+      <ng-template #noneBlock>
+        <p class="text-gray-500 p-4">Es sind keine Beurteilungen vorhanden.</p>
+      </ng-template>
+
+    </main>
+
+    <div class="button-area">
+      <button class="btn" (click)="openPopup()">Neuen Bogen anlegen</button>
+    </div>
+  </div>
+
+  <!-- Popup Auswahl -->
+  <div *ngIf="showPopup" class="popup-overlay">
+    <div class="popup">
+      <h2>Wähle die Art des Gesprächs</h2>
+      <button (click)="selectOption('Zwischen Gespräch')">Zwischen Gespräch</button>
+      <button class="close-btn" (click)="closePopup()">Schließen</button>
+    </div>
+  </div>
+
+  <!-- Detail Popup -->
+  <div *ngIf="showDetail" class="popup-overlay">
+    <div class="popup">
+      <h3>Beurteilung: {{ selected?.id }}</h3>
+
+      <h4>Antworten</h4>
+      <table class="bewertung-table">
+        <tr>
+          <th>Frage</th>
+          <th>Azubi</th>
+          <th>Abteilung</th>
+        </tr>
+
+        <tr *ngFor="let item of getBewertungenArray(selected)">
+          <td>{{ item.key }}</td>
+          <td>{{ item.value[0] ?? '-' }}</td>
+          <td>{{ item.value[1] ?? '-' }}</td>
+        </tr>
+      </table>
+
+      <div *ngIf="selected?.status === 'leader_done' && !selected?.confirmed">
+        <button (click)="confirm(selected)">Ich bestätige</button>
+      </div>
+
+      <button class="close-btn" (click)="closeDetail()">Schließen</button>
+    </div>
+  </div>
+
+  <app-footer></app-footer>
+</div>

@@ -1,0 +1,182 @@
+{
+  "beurteilungen": [
+    {
+      "id": 1764750635235,
+      "timestamp": "2025-12-03T08:30:35.235Z",
+      "azubiId": "a",
+      "abteilungsleiterId": "ab",
+      "assignedTo": null,
+      "zeitraum": "12/3/2025 - 6/3/2026",
+      "bereich": "IT-Abteilung",
+      "bewertungen": {
+        "Zuverlässigkeit": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen teilweise erfüllt"
+        ],
+        "Teamfähigkeit": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen teilweise erfüllt"
+        ],
+        "Verantwortungsbewusstsein": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen stets erfüllt"
+        ],
+        "Motivation": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen teilweise erfüllt"
+        ],
+        "Kritikfähigkeit": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen stets erfüllt"
+        ],
+        "Lernfähigkeit": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen selten erfüllt"
+        ],
+        "Kommunikationsfähigkeit": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen teilweise übertroffen"
+        ],
+        "Organisationsgeschick": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen selten erfüllt"
+        ],
+        "Ordnung und Sauberkeit": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen selten erfüllt"
+        ],
+        "Arbeitsqualität": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen teilweise erfüllt"
+        ],
+        "Problemlösungsfähigkeit": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen stets übertroffen"
+        ]
+      },
+      "kommentar": "",
+      "status": "confirmed",
+      "confirmed": true,
+      "confirmedAt": "2025-12-03T12:02:50.040Z",
+      "confirmedBy": null
+    },
+    {
+      "id": 1764763400724,
+      "timestamp": "2025-12-03T12:03:20.724Z",
+      "azubiId": "a",
+      "abteilungsleiterId": "ab",
+      "assignedTo": null,
+      "zeitraum": "12/3/2025 - 6/3/2026",
+      "bereich": "IT-Abteilung",
+      "bewertungen": {
+        "Zuverlässigkeit": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen teilweise erfüllt"
+        ],
+        "Teamfähigkeit": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen selten erfüllt"
+        ],
+        "Verantwortungsbewusstsein": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen stets erfüllt"
+        ],
+        "Motivation": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen selten erfüllt"
+        ],
+        "Kritikfähigkeit": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen stets erfüllt"
+        ],
+        "Lernfähigkeit": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen selten erfüllt"
+        ],
+        "Kommunikationsfähigkeit": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen stets erfüllt"
+        ],
+        "Organisationsgeschick": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen stets erfüllt"
+        ],
+        "Ordnung und Sauberkeit": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen teilweise erfüllt"
+        ],
+        "Arbeitsqualität": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen stets übertroffen"
+        ],
+        "Problemlösungsfähigkeit": [
+          "Anforderungen selten erfüllt",
+          "Anforderungen stets übertroffen"
+        ]
+      },
+      "kommentar": "",
+      "status": "leader_done",
+      "confirmed": false,
+      "confirmedAt": null
+    },
+    {
+      "id": 1764764367730,
+      "timestamp": "2025-12-03T12:19:27.730Z",
+      "azubiId": "a",
+      "abteilungsleiterId": "ab",
+      "assignedTo": null,
+      "zeitraum": "12/3/2025 - 6/3/2026",
+      "bereich": "IT-Abteilung",
+      "bewertungen": {
+        "Zuverlässigkeit": [
+          "Anforderungen selten erfüllt",
+          null
+        ],
+        "Teamfähigkeit": [
+          "Anforderungen selten erfüllt",
+          null
+        ],
+        "Verantwortungsbewusstsein": [
+          "Anforderungen selten erfüllt",
+          null
+        ],
+        "Motivation": [
+          "Anforderungen selten erfüllt",
+          null
+        ],
+        "Kritikfähigkeit": [
+          "Anforderungen selten erfüllt",
+          null
+        ],
+        "Lernfähigkeit": [
+          "Anforderungen selten erfüllt",
+          null
+        ],
+        "Kommunikationsfähigkeit": [
+          "Anforderungen selten erfüllt",
+          null
+        ],
+        "Organisationsgeschick": [
+          "Anforderungen selten erfüllt",
+          null
+        ],
+        "Ordnung und Sauberkeit": [
+          "Anforderungen selten erfüllt",
+          null
+        ],
+        "Arbeitsqualität": [
+          "Anforderungen selten erfüllt",
+          null
+        ],
+        "Problemlösungsfähigkeit": [
+          "Anforderungen selten erfüllt",
+          null
+        ]
+      },
+      "kommentar": "",
+      "status": "released",
+      "confirmed": false,
+      "confirmedAt": null
+    }
+  ]
+}

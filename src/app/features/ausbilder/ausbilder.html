@@ -1,0 +1,49 @@
+<div class="container">
+  <app-header></app-header>
+
+  <div class="aumovio-grid aumovio-feedback-grid">
+    <h1 class="feedback-title">Feedbackbögen</h1>
+
+    <main class="list-container">
+      <div class="item">
+        <span class="item-name">Bogen wurde erstellt, gespeichert, noch nicht freigegeben</span>
+        <span class="status status-red"></span>
+      </div>
+      <div class="item">
+        <span class="item-name">Bogen wurde nach de Selbsteinschätzung freigegeben</span>
+        <span class="status status-orange"></span>
+      </div>
+      <div class="item">
+        <span class="item-name">Bogen wurde nach der Fremdeinschätzung und Gespräch freigegeben zum Unterschreiben</span>
+        <span class="status status-yellow"></span>
+      </div>
+      <div class="item">
+        <span class="item-name">Bogen wurde unterschrieben und abgeschlossen</span>
+        <span class="status status-green"></span>
+      </div>
+    </main>
+
+    <div class="button-area">
+      <button class="btn" (click)="openFormPopup()">Neuen Bogen anlegen</button>
+    </div>
+  </div>
+
+  @if (showFormPopup) {
+    <div class="popup-overlay">
+      <div class="popup">
+        <h2>Jahresgespräch Bogen</h2>
+
+        <input type="text" placeholder="Vorname" [(ngModel)]="formData.vorname" />
+        <input type="text" placeholder="Nachname" [(ngModel)]="formData.nachname" />
+        <input type="text" placeholder="Bereich" [(ngModel)]="formData.bereich" />
+
+        <div class="popup-buttons">
+          <button class="close-btn" (click)="closeFormPopup()">Schließen</button>
+          <button class="submit-btn" (click)="submitForm()">Schicken</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <app-footer></app-footer>
+</div>

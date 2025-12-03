@@ -1,0 +1,33 @@
+{
+  "users": [
+    {
+      "vorname": "Ali",
+      "nachname": "Test",
+      "geburtstag": "2000-04-12",
+      "nickname": "a",
+      "password": "a",
+      "role": "azubi",
+      "bereich": "IT-Abteilung",         
+      "ausbilder": "aus",
+      "abteilungsleiter": "ab"
+    },
+    {
+      "vorname": "Peter",
+      "nachname": "Meier",
+      "geburtstag": "1980-02-02",
+      "nickname": "aus",
+      "password": "aus",
+      "role": "ausbilder",
+      "azubis": ["a"]
+    },
+    {
+      "vorname": "Frank",
+      "nachname": "Boss",
+      "geburtstag": "1975-09-09",
+      "nickname": "ab",
+      "password": "ab",
+      "role": "abteilungsleiter",
+      "azubis": ["a"]
+    }
+  ]
+}

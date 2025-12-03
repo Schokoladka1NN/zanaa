@@ -1,0 +1,53 @@
+<h2>Zwischenbeurteilung</h2>
+
+<div class="info-box">
+  <div class="info-row">
+    <strong>Azubi Name:</strong> <span>{{ form.info.azubiName }}</span>
+  </div>
+  <div class="info-row">
+    <strong>Ausbildungsberuf:</strong> <span>{{ form.info.beruf }}</span>
+  </div>
+  <div class="info-row">
+    <strong>Bereich:</strong> <span>{{ form.info.bereich }}</span>
+  </div>
+  <div class="info-row">
+    <strong>Beurteilungszeitraum:</strong> <span>{{ form.info.zeitraum }}</span>
+  </div>
+</div>
+
+<hr />
+
+@for (block of data.blocks; track $index) {
+  <h3>{{ block.title }}</h3>
+
+  @for (q of block.questions; track $index) {
+    <div class="question-box">
+      <p class="question">{{ q.text }}</p>
+      <small class="definition">{{ q.definition }}</small>
+
+      <div class="options">
+        @for (opt of answerOptions; track $index) {
+          <label class="option">
+            <input
+              type="radio"
+              name="q-{{ q.id }}"
+              [value]="opt"
+              (change)="form.azubi.answers[q.text] = opt"
+              [checked]="form.azubi.answers[q.text] === opt"
+            />
+            {{ opt }}
+          </label>
+        }
+      </div>
+    </div>
+  }
+}
+
+<hr />
+
+<label>Kommentar des Azubis:</label>
+<textarea rows="5" [(ngModel)]="form.kommentar"></textarea>
+
+<div class="actions">
+  <button class="primary" (click)="release()">Freigeben</button>
+</div>
